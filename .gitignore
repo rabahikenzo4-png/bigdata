@@ -1,0 +1,22 @@
+# environnements
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# donnees generees et artefacts (se regenerent avec les commandes)
+data/raw/
+data/output/
+tmp/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# garder l'historique et les modeles d'exemple si on le souhaite :
+# commentez les lignes suivantes pour versionner vos resultats
+data/telemetry/
+models/
+
+.idea/
+.vscode/

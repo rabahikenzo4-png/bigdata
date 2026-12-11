@@ -1,0 +1,20 @@
+# Alternative a l'installation locale : tout tourne dans Docker.
+#   docker compose run --rm etl python -m etl_optimizer all --profile quick
+#   docker compose up dashboard        -> http://localhost:8501
+services:
+  etl:
+    build: {context: ., dockerfile: docker/Dockerfile}
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+    ports: ["4040:4040"]
+    mem_limit: 6g
+  dashboard:
+    build: {context: ., dockerfile: docker/Dockerfile}
+    command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0"]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+    ports: ["8501:8501"]
