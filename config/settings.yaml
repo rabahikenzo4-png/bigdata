@@ -27,12 +27,12 @@ spark:
 #   format    : parquet ou csv
 # ---------------------------------------------------------------------
 datasets:
-  quick:        # ~5 minutes : pour verifier que tout marche
+  quick:        # ~30 minutes : pour verifier que tout marche
     - {name: q_s1,  rows: 200000,  customers: 20000,  products: 2000, skew: 1.0, format: parquet, files: 2}
     - {name: q_s2,  rows: 500000,  customers: 50000,  products: 2000, skew: 3.0, format: csv,     files: 4}
     - {name: q_s3,  rows: 800000,  customers: 300000, products: 5000, skew: 1.5, format: parquet, files: 4}
     - {name: q_t1,  rows: 600000,  customers: 100000, products: 3000, skew: 2.5, format: parquet, files: 4}
-  full:         # ~1 a 2 heures : pour le rapport final
+  full:         # plusieurs heures : pour le rapport final
     - {name: d01, rows: 200000,   customers: 20000,   products: 2000,  skew: 1.0, format: parquet, files: 2}
     - {name: d02, rows: 200000,   customers: 20000,   products: 2000,  skew: 4.0, format: csv,     files: 2}
     - {name: d03, rows: 500000,   customers: 50000,   products: 5000,  skew: 1.0, format: csv,     files: 4}

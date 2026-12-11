@@ -77,7 +77,7 @@ disque (ex. `D:`), ajoutez `-InstallDir` :
 powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1 -InstallDir D:\BigDataTools
 ```
 
-L'installation prend 5 à 15 minutes (PySpark pèse ~300 Mo). À la fin vous devez voir
+L'installation prend 5 à 15 minutes avec une bonne connexion (PySpark pèse ~300 Mo). À la fin vous devez voir
 `Environnement prêt.`
 
 ### 4. Activer l'environnement (à chaque nouvelle fenêtre PowerShell)
@@ -174,8 +174,8 @@ Toujours depuis le dossier `bigdata`, environnement activé.
 | Commande | Ce qu'elle fait | Durée (PC portable i7) |
 |---|---|---|
 | `python -m etl_optimizer check` | vérifie Java, Spark, écriture | 30 s |
-| `python -m etl_optimizer all --profile quick` | tout le pipeline sur de petits jeux | ~5-10 min |
-| `python -m etl_optimizer all --profile full` | version complète pour le rapport | ~1-2 h |
+| `python -m etl_optimizer all --profile quick` | tout le pipeline sur de petits jeux | ~30 min |
+| `python -m etl_optimizer all --profile full` | version complète pour le rapport | plusieurs heures (à lancer le soir) |
 | `python -m etl_optimizer generate --profile full` | génère seulement les données | 1-2 min |
 | `python -m etl_optimizer experiment --profile full` | campagne d'exploration | la plus longue |
 | `python -m etl_optimizer train` | entraîne le modèle | < 1 min |

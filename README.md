@@ -19,7 +19,7 @@ modèle de Machine Learning** entraîné sur l'historique des exécutions, et qu
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1 -InstallDir D:\BigDataTools
    ```
-2. Tout lancer sur de petits jeux (~5-10 min) :
+2. Tout lancer sur de petits jeux (~30 min) :
    ```powershell
    python -m etl_optimizer all --profile quick
    ```
