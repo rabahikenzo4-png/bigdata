@@ -42,10 +42,16 @@ def detect_format(dataset_path: Path) -> str:
 
 
 def read_table(spark: SparkSession, dataset_path: Path, table: str, fmt: str) -> DataFrame:
-    path = str(Path(dataset_path) / table)
+    # On passe a Spark la LISTE des fichiers plutot que le dossier : sous Windows
+    # sans winutils.exe, Hadoop ne sait pas lister un dossier (NativeIO.access0),
+    # mais sait lire un fichier. Fonctionne a l'identique sous Linux/macOS.
+    suffix = ".parquet" if fmt == "parquet" else ".csv"
+    files = sorted(str(p) for p in (Path(dataset_path) / table).iterdir() if p.suffix == suffix)
+    if not files:
+        raise FileNotFoundError(f"aucun fichier {suffix} dans {Path(dataset_path) / table}")
     if fmt == "parquet":
-        return spark.read.parquet(path)
-    return spark.read.option("header", "true").option("inferSchema", "true").csv(path)
+        return spark.read.parquet(*files)
+    return spark.read.option("header", "true").option("inferSchema", "true").csv(files)
 
 
 def profile_dataset(spark: SparkSession, dataset_path: Path, sample_fraction: float = 0.05) -> dict:

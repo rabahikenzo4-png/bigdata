@@ -92,6 +92,18 @@ Si PowerShell refuse (« l'exécution de scripts est désactivée ») :
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
+### Mettre les données sur un autre disque (conseillé si le projet est dans OneDrive)
+
+Par défaut, les données générées (`data/`, `models/`, `reports/`, `tmp/`) sont créées dans
+le dossier du projet. Le profil `full` peut occuper plusieurs Go. Si le projet est dans
+OneDrive, ces fichiers seraient envoyés dans le cloud. Pour les mettre ailleurs :
+
+```powershell
+[Environment]::SetEnvironmentVariable("ETL_WORK_DIR", "D:\BigDataTools\work", "User")
+```
+
+Puis fermez et rouvrez PowerShell.
+
 ### Installation manuelle (si le script échoue)
 
 1. Java 17 : `winget install EclipseAdoptium.Temurin.17.JDK` (ou télécharger sur
